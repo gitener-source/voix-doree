@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configurer
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: run: cmake -B build -A x64
       - name: Fabriquer
         run: cmake --build build --config Release --target VoixDoree_VST3 --parallel
       - uses: actions/upload-artifact@v4
