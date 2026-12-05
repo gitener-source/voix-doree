@@ -1,0 +1,7 @@
+VOIX DOREE 2 - legendes a l'interieur des potards
+
+1. Sur github.com : New repository (nom : voix-doree), puis "uploading an existing file".
+2. Glisser TOUT le contenu du dossier (CMakeLists.txt, Source, .github) dans la page, puis "Commit changes".
+3. Onglet "Actions" : attendre ~10 minutes la coche verte (Fabriquer Voix Doree).
+4. Cliquer sur l'execution terminee, en bas "Voix_Doree_2_VST3" : telecharger le zip.
+5. Copier "Voix Doree 2.vst3" dans C:\Program Files\Common Files\VST3 puis rescanner les plugins dans Ableton.
