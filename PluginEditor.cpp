@@ -56,10 +56,10 @@ struct VdLook : juce::LookAndFeel_V4
         g.setColour (ui::cream); g.fillEllipse (juce::Rectangle<float> (13.f, 13.f).withCentre (thumb));
 
         // legende au centre
-        auto inner = r.reduced (d * 0.22f).withTrimmedBottom (d * 0.04f);
+        auto inner = r.reduced (d * 0.12f);
         g.setColour (s.isMouseOverOrDragging() ? juce::Colours::white : ui::cream);
-        g.setFont (juce::Font (juce::FontOptions (d < 100.f ? 12.f : 13.f, juce::Font::bold)));
-        g.drawFittedText (s.getName(), inner.toNearestInt(), juce::Justification::centred, 3, 0.8f);
+        g.setFont (juce::Font (juce::FontOptions (16.f, juce::Font::bold)));
+        g.drawFittedText (s.getName(), inner.toNearestInt(), juce::Justification::centred, 3, 0.9f);
     }
 
     void drawLabel (juce::Graphics& g, juce::Label& l) override
@@ -249,7 +249,7 @@ VocalChainEditor::VocalChainEditor (VocalChainProcessor& p) : AudioProcessorEdit
     setResizable (true, true);
     setResizeLimits (552, 420, 1656, 1260);
     getConstrainer()->setFixedAspectRatio ((double) ui::W / (double) ui::H);
-    setSize (ui::W * 3 / 4, ui::H * 3 / 4);
+    setSize (ui::W, ui::H);
 }
 VocalChainEditor::~VocalChainEditor() = default;
 
