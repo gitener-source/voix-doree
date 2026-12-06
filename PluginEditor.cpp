@@ -56,10 +56,12 @@ struct VdLook : juce::LookAndFeel_V4
         g.setColour (ui::cream); g.fillEllipse (juce::Rectangle<float> (13.f, 13.f).withCentre (thumb));
 
         // legende au centre
-        auto inner = r.reduced (d * 0.12f);
+        // Leave enough room for multi-word names so the renderer does not shrink
+        // the font to fit. The editor now paints at its native 1:1 size.
+        auto inner = r.reduced (d * 0.13f).withTrimmedBottom (d * 0.03f);
         g.setColour (s.isMouseOverOrDragging() ? juce::Colours::white : ui::cream);
         g.setFont (juce::Font (juce::FontOptions (16.f, juce::Font::bold)));
-        g.drawFittedText (s.getName(), inner.toNearestInt(), juce::Justification::centred, 3, 0.9f);
+        g.drawFittedText (s.getName(), inner.toNearestInt(), juce::Justification::centred, 3, 1.0f);
     }
 
     void drawLabel (juce::Graphics& g, juce::Label& l) override
@@ -246,9 +248,9 @@ VocalChainEditor::VocalChainEditor (VocalChainProcessor& p) : AudioProcessorEdit
 {
     content = std::make_unique<Content> (p);
     addAndMakeVisible (*content);
-    setResizable (true, true);
-    setResizeLimits (552, 420, 1656, 1260);
-    getConstrainer()->setFixedAspectRatio ((double) ui::W / (double) ui::H);
+    // Keep the editor at its native design resolution: scaling the entire
+    // component makes knob legends and value text look soft in the host.
+    setResizable (false, false);
     setSize (ui::W, ui::H);
 }
 VocalChainEditor::~VocalChainEditor() = default;
@@ -256,5 +258,4 @@ VocalChainEditor::~VocalChainEditor() = default;
 void VocalChainEditor::resized()
 {
     content->setBounds (0, 0, ui::W, ui::H);
-    content->setTransform (juce::AffineTransform::scale ((float) getWidth() / (float) ui::W));
 }

@@ -14,11 +14,9 @@ public:
     explicit VocalChainEditor (VocalChainProcessor&);
     ~VocalChainEditor() override;
     void resized() override;
-    void parentHierarchyChanged() override;
 
 private:
     struct Content;
     std::unique_ptr<Content> content;
-    bool d2dTried = false;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (VocalChainEditor)
 };
